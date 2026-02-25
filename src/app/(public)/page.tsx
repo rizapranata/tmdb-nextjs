@@ -1,4 +1,5 @@
-import Movies from "@/components/movies/movies";
+import { AppContainer } from "@/components/layout/app-container";
+import PopularMovies from "@/components/movies/popular-movies";
 import { fetchPopularMovies } from "@/services/movies/tmdb";
 import {
   dehydrate,
@@ -15,11 +16,11 @@ export default async function HomePage() {
   });
 
   return (
-    <main>
+    <AppContainer>
       <h4>Popular Movies</h4>
       <HydrationBoundary state={dehydrate(queryClient)}>
-        <Movies />
+        <PopularMovies />
       </HydrationBoundary>
-    </main>
+    </AppContainer>
   );
 }
