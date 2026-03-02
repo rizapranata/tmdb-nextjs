@@ -3,6 +3,9 @@
 import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
 import { ChakraProvider } from "@chakra-ui/react";
 import { useState } from "react";
+import { useServerInsertedHTML } from "next/navigation";
+import createCache from "@emotion/cache";
+import { CacheProvider } from "@emotion/react";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(
@@ -19,9 +22,26 @@ export function Providers({ children }: { children: React.ReactNode }) {
       }),
   );
 
+  const [cache] = useState(() => createCache({ key: "css" }));
+
+  cache.compat = true;
+
+  useServerInsertedHTML(() => {
+    const styles = Object.values(cache.inserted).join("");
+
+    return (
+      <style
+        data-emotion={`css`}
+        dangerouslySetInnerHTML={{ __html: styles }}
+      />
+    );
+  });
+
   return (
-    <QueryClientProvider client={queryClient}>
-      <ChakraProvider>{children}</ChakraProvider>
-    </QueryClientProvider>
+    <CacheProvider value={cache}>
+      <QueryClientProvider client={queryClient}>
+        <ChakraProvider>{children}</ChakraProvider>
+      </QueryClientProvider>
+    </CacheProvider>
   );
 }
