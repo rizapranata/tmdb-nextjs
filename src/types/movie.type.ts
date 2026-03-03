@@ -33,3 +33,8 @@ export enum OriginalLanguage {
   Hi = "hi",
   Ja = "ja",
 }
+export interface MoviesParams {
+  page?: number;
+  search?: string;
+  genre?: string;
+}

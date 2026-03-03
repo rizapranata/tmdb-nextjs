@@ -1,7 +1,7 @@
 "use client";
 
 import { useDisclosure } from "@chakra-ui/react";
-import { AppContainer } from "@/components/layout/app-container";
+import { AppContainer } from "@/components/layout/AppContainer";
 import Footer from "@/components/layout/footer";
 import Navbar from "@/components/layout/navbar";
 

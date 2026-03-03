@@ -1,14 +1,16 @@
 // lib/api/tmdb.ts
-const BASE_URL = "https://api.themoviedb.org/3";
-const API_KEY = process.env.NEXT_API_KEY;
+const BASE_URL = "https://api.themoviedb.org/3/movie";
+const API_KEY = process.env.NEXT_API_KEY || "";
 
-export async function fetchPopularMovies(page = 1) {
+export async function fetchPopularMovies(page: number, search?: string) {
   const params = new URLSearchParams({
-    api_key: API_KEY || "",
     page: page.toString(),
+    ...(search ? { search } : {}),
   });
 
-  const res = await fetch(`${BASE_URL}/movie/popular?${params.toString()}`);
+  console.info("🚀 params:", params)
+  const res = await fetch(`${BASE_URL}/popular?api_key=${API_KEY}&${params.toString()}`);
+
 
   if (!res.ok) {
     throw new Error("Failed to fetch popular movies");

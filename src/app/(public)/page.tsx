@@ -1,6 +1,5 @@
-import { AppContainer } from "@/components/layout/app-container";
-import PopularMovies from "@/components/movies/popular-movies";
-import { fetchPopularMovies } from "@/services/movies/tmdb";
+import Dashboard from "@/components/movies/dashboard-page";
+import { getPopularMovies } from "@/lib/tmdb/movies";
 import {
   dehydrate,
   HydrationBoundary,
@@ -10,17 +9,32 @@ import {
 export default async function HomePage() {
   const queryClient = new QueryClient();
 
-  await queryClient.prefetchQuery({
+  await queryClient.prefetchQuery({ // 1. fetching data pertama kemudian ke /tmdb/client.ts
     queryKey: ["popular-movies", 1],
-    queryFn: () => fetchPopularMovies(1),
+    queryFn: () => getPopularMovies(1),
   });
 
   return (
-    <AppContainer>
-      <h4>Popular Movies</h4>
-      <HydrationBoundary state={dehydrate(queryClient)}>
-        <PopularMovies />
-      </HydrationBoundary>
-    </AppContainer>
+    <HydrationBoundary state={dehydrate(queryClient)}>
+      <Dashboard />
+    </HydrationBoundary>
   );
 }
+
+// life sycle get data dari RFC
+
+// RSC
+//   ↓ prefetch
+// lib/tmdb (server only)
+//   ↓
+// HydrationBoundary
+//   ↓
+// Client UI
+//   ↓
+// TanStack Query
+//   ↓
+// Route Handler
+//   ↓
+// lib/tmdb
+//   ↓
+// TMDB API
